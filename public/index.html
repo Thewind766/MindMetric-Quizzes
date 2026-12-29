@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindMetric Quizzes (MMQ) | How Smart & Ready Are You?</title>
+
+  <!-- Social Media Preview Cards (WhatsApp, X, Facebook, LinkedIn) -->
+  <meta property="og:title" content="MindMetric Quizzes (MMQ) | How Smart & Ready Are You? 🧠💍💼🕊️">
+  <meta property="og:description" content="Take the 30-question AI assessment on IQ, Marriage Readiness, Job Readiness, or Faith, claim your official certificate, and invite 2 friends to get your ₦200 back!">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MindMetric Quizzes (MMQ)">
+  <meta name="twitter:description" content="Test your IQ, Marriage Readiness, Career Skills, or Faith in 30 questions and get your official certificate.">
+
+  <script src="https://paystack.co"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      max-width: 620px;
+      width: 100%;
+    }
+    h1, h2 { color: var(--primary); text-align: center; }
+    .hidden { display: none !important; }
+    
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-gold { background: var(--accent); }
+    .btn-whatsapp { background: #16a34a; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .session-card {
+      border: 2px solid #e2e8f0;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .session-card:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      margin: 8px 0;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .option-btn:hover { background: #e2e8f0; }
+
+    /* Luxury Certificate Styling */
+    .cert-wrapper {
+      position: relative;
+      margin: 20px 0;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .cert-luxury {
+      position: relative;
+      background: radial-gradient(circle at center, #fffdf7 0%, #fef3c7 100%);
+      border: 10px double #b45309;
+      padding: 36px 28px;
+      text-align: center;
+      color: #1e293b;
+      box-shadow: inset 0 0 0 4px #fffbeb, inset 0 0 0 6px #d97706;
+      font-family: 'Georgia', serif;
+      transition: filter 0.4s ease;
+    }
+    .blurred {
+      filter: blur(7px);
+      user-select: none;
+      pointer-events: none;
+    }
+    .cert-header {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #b45309;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+    .cert-main-title {
+      font-size: 28px;
+      color: #1e3a8a;
+      margin: 8px 0 16px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .cert-recipient {
+      font-size: 34px;
+      font-style: italic;
+      font-weight: bold;
+      color: #0f172a;
+      border-bottom: 2px solid #b45309;
+      display: inline-block;
+      padding: 0 28px 6px;
+      margin: 12px 0;
+    }
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 32px;
+      padding-top: 12px;
+    }
+    .sig-block {
+      width: 140px;
+      text-align: center;
+      font-size: 12px;
+      color: #475569;
+    }
+    .sig-line {
+      border-top: 1px solid #475569;
+      margin-top: 24px;
+      padding-top: 4px;
+    }
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certificate-box, #certificate-box * { visibility: visible; }
+      #certificate-box {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- STEP 1: ONBOARDING -->
+  <div id="step-intro">
+    <div style="text-align:center; font-size:12px; font-weight:bold; color:#d97706; letter-spacing:2px;">MINDMETRIC QUIZZES (MMQ)</div>
+    <h1 style="margin-top:4px;">How Smart & Ready Are You?</h1>
+    <p style="text-align:center; color:#475569;">Enter your details and choose a 30-question AI-tailored assessment.</p>
+    
+    <label><strong>Your Full Name (Appears on Certificate)</strong></label>
+    <input type="text" id="user-name" placeholder="e.g. Chinedu Okafor" required>
+
+    <label><strong>Select Your Gender</strong></label>
+    <select id="user-gender">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <label><strong>Choose Your Session (30 Questions Each)</strong></label>
+    <div class="grid">
+      <div class="session-card" onclick="startSession('iq')">
+        <h3>🧠 Your IQ</h3>
+        <small>30 Logic & Brain Questions</small>
+      </div>
+      <div class="session-card" onclick="startSession('marriage')">
+        <h3>💍 Marriage Ready</h3>
+        <small>30 Relationship Questions</small>
+      </div>
+      <div class="session-card" onclick="startSession('job')">
+        <h3>💼 Job Ready</h3>
+        <small>30 Career & Workplace Questions</small>
+      </div>
+      <div class="session-card" onclick="startSession('religion')">
+        <h3>🕊️ How Religious</h3>
+        <small>30 Faith & Values Questions</small>
+      </div>
+    </div>
+
+    <button class="btn btn-whatsapp" style="margin-top:20px;" onclick="shareApp()">
+      📤 Share Test Link With Friends
+    </button>
+
+    <!-- CHECK REFERRAL REFUND STATUS -->
+    <div style="margin-top:24px; padding-top:16px; border-top:1px solid #e2e8f0;">
+      <p style="font-size:14px; color:#334155; text-align:center; margin-bottom:8px;">
+        <strong>Already Certified?</strong> Check your 2/5 referral refund status:
+      </p>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="check-ref-input" placeholder="Enter your code (e.g. CHINE482)" style="margin:0;">
+        <button class="btn" style="width:auto; margin:0; padding:0 18px;" onclick="checkReferralStatus()">Check</button>
+      </div>
+      <div id="ref-status-box" class="hidden" style="margin-top:12px; padding:12px; background:#f8fafc; border-radius:8px; border:1px solid #cbd5e1; font-size:14px;"></div>
+    </div>
+  </div>
+
+  <!-- LOADING SCREEN -->
+  <div id="step-loading" class="hidden" style="text-align:center; padding:40px 10px;">
+    <h2>Generating Your Custom Assessment...</h2>
+    <p style="color:#475569;">Our AI is creating 30 unique, gender-tailored questions just for you. This takes 5–8 seconds.</p>
+  </div>
+
+  <!-- STEP 2: QUIZ -->
+  <div id="step-quiz" class="hidden">
+    <div style="display:flex; justify-content:space-between; color:#64748b; font-size:14px;">
+      <span id="session-label">Session</span>
+      <span id="q-progress">Question 1 / 30</span>
+    </div>
+    <h2 id="q-text" style="text-align:left; margin-top:16px;">Question text</h2>
+    <div id="q-options"></div>
+  </div>
+
+  <!-- STEP 3: AGE INPUT -->
+  <div id="step-age" class="hidden">
+    <h2>Test Complete!</h2>
+    <p style="text-align:center;">Enter your age to finalize your score calibration and preview your official certificate.</p>
+    <label><strong>Your Age</strong></label>
+    <input type="number" id="user-age" min="15" max="100" placeholder="e.g. 26">
+    <button class="btn" onclick="previewBlurredCertificate()">Generate My Certificate</button>
+  </div>
+
+  <!-- STEP 4: BLURRED CERTIFICATE & PAYWALL -->
+  <div id="step-cert" class="hidden">
+    <h2>Your Official Certificate</h2>
+    <p id="pay-prompt" style="text-align:center; color:#475569;">
+      Your certificate is ready! Pay a small token of <strong class="price-display">₦200</strong> to clear the blur and download/print your copy.
+    </p>
+
+    <div class="cert-wrapper">
+      <div id="certificate-box" class="cert-luxury blurred">
+        <div class="cert-header">MindMetric Quizzes (MMQ)</div>
+        <div class="cert-main-title">Certificate of Achievement</div>
+        <p style="margin:0; font-size:15px;">This proudly certifies that</p>
+        
+        <div class="cert-recipient" id="cert-user-name">User Name</div>
+        
+        <p style="font-size:14px; color:#334155;">
+          Age: <strong id="cert-user-age">--</strong> &bull; Gender: <strong id="cert-user-gender">----</strong>
+        </p>
+        <p style="margin:12px 0 4px;">has successfully completed the 30-question evaluation in:</p>
+        <h3 id="cert-topic" style="color:#1e3a8a; margin:4px 0; font-size:20px;">ASSESSMENT TOPIC</h3>
+        <div id="cert-score" style="font-size:20px; font-weight:bold; color:#b45309; margin:8px 0;">
+          Score: --% (------)
+        </div>
+
+        <div class="cert-footer">
